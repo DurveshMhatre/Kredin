@@ -108,7 +108,11 @@ export class ActionsController {
   async list(
     @CurrentUser() user: AuthUser,
     @Query('status') status?: string,
-  ): Promise<{ items: CreditActionDto[]; counts: ActionCountsDto }> {
+    @Query('category') category?: string,
+    @Query('q') q?: string,
+    @Query('limit') limitRaw?: string,
+    @Query('offset') offsetRaw?: string,
+  ): Promise<{ items: CreditActionDto[]; counts: ActionCountsDto; total: number; limit: number | null; offset: number }> {
     const rows = await this.database.withUserContext(user.userId, async (tx) =>
       tx
         .select()
@@ -118,16 +122,37 @@ export class ActionsController {
     );
 
     const counts = computeCounts(rows);
-    const filtered =
-      !status || status === 'all'
-        ? rows
-        : status === 'open'
-          ? rows.filter((r) => r.status === 'todo' || r.status === 'in_progress')
-          : rows.filter((r) => r.status === status);
+    const search = q?.trim().toLowerCase() ?? '';
+    const catFilter = category?.trim() ?? '';
+
+    const filtered = rows.filter((r) => {
+      if (status && status !== 'all') {
+        if (status === 'open') {
+          if (r.status !== 'todo' && r.status !== 'in_progress') return false;
+        } else if (r.status !== status) {
+          return false;
+        }
+      }
+      if (catFilter && r.category !== catFilter) return false;
+      if (search) {
+        const hay = `${r.title} ${r.note ?? ''} ${r.category}`.toLowerCase();
+        if (!hay.includes(search)) return false;
+      }
+      return true;
+    });
+
+    const total = filtered.length;
+    const offset = Math.max(0, Number.parseInt(offsetRaw ?? '0', 10) || 0);
+    const parsedLimit = limitRaw !== undefined ? Number.parseInt(limitRaw, 10) : NaN;
+    const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? Math.min(parsedLimit, 200) : null;
+    const page = limit !== null ? filtered.slice(offset, offset + limit) : filtered.slice(offset);
 
     return {
-      items: filtered.map(serializeAction),
+      items: page.map(serializeAction),
       counts,
+      total,
+      limit,
+      offset,
     };
   }
 

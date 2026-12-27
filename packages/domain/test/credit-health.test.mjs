@@ -112,4 +112,39 @@ describe('@creditcompass/domain — deterministic credit health engine', () => {
     assert.equal(res.overallBand, 'strong_habits');
     assert.ok(res.recommendations.some((r) => r.key === 'maintain_strong_habits'));
   });
+
+  it('flags conflicting self-assessment vs tracked accounts and explains exact 30% target balance', () => {
+    const res = evaluateCreditHealth({
+      assessment: {
+        usesCreditCards: true,
+        hasActiveLoans: false,
+        paysEmisOnTime: 'not_applicable',
+        paysCardInFull: 'always',
+        approxUtilisationBand: 'under_10', // conflicts with tracked 65%
+        hasOverduePayments: 'no',
+        recentCreditApplications: 'none',
+        primaryGoal: 'lower_utilisation',
+      },
+      accounts: [
+        {
+          accountType: 'credit_card',
+          status: 'active',
+          isSample: false,
+          outstandingBalancePaise: 65_000_00n,
+          creditLimitPaise: 1_00_000_00n,
+        },
+      ],
+      openIssueCount: 0,
+      hasLoggedScore: false,
+    });
+
+    const utilFactor = res.factors.find((f) => f.key === 'credit_utilisation');
+    assert.ok(utilFactor);
+    assert.equal(utilFactor.dataSource, 'tracked_accounts');
+    assert.ok(utilFactor.summary.includes('differs from your earlier self-assessment'));
+    const utilRec = res.recommendations.find((r) => r.key === 'lower_aggregate_utilisation');
+    assert.ok(utilRec);
+    assert.ok(utilRec.suggestedAction.includes('30,000'), `Expected ₹30,000 target in: ${utilRec.suggestedAction}`);
+    assert.ok(utilRec.suggestedAction.includes('35,000'), `Expected ₹35,000 difference in: ${utilRec.suggestedAction}`);
+  });
 });

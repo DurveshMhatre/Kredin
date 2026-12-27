@@ -45,6 +45,12 @@ yarn-error.log*
 pnpm-debug.log*
 tmp/
 temp/
+.tmp-*
+*.tmp.*
+
+# Local Android/mobile binaries (host releases via GitHub Releases or CDN)
+*.apk
+*.aab
 
 # OS & editor
 .DS_Store
@@ -59,3 +65,5 @@ Desktop.ini
 
 # Sentry Config File
 .env.sentry-build-plugin
+
+creditcompasss-firebase-adminsdk-fbsvc-61ea45a837.json

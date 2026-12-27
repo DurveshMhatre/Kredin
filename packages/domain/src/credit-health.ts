@@ -237,11 +237,29 @@ export function evaluateCreditHealth(input: EvaluateCreditHealthInput): CreditHe
     utilHeadline = `${utilPercent.toFixed(1)}%`;
     const balFormatted = formatINR(createMoneyPaise(agg.totalBalancePaise));
     const limFormatted = formatINR(createMoneyPaise(agg.totalLimitPaise));
+    const target30Paise = (agg.totalLimitPaise * 30n) / 100n;
+    const target30Formatted = formatINR(createMoneyPaise(target30Paise));
     utilSummary = `${balFormatted} used of ${limFormatted} total active limit across ${agg.includedCount} tracked revolving account${agg.includedCount === 1 ? '' : 's'}.`;
+    if (agg.isOverLimit) {
+      utilSummary += ' Your balance currently exceeds your total credit limit.';
+    }
+    if (agg.limitationNote) {
+      utilSummary += ` Note: ${agg.limitationNote}`;
+    }
+    if (assessment && assessment.approxUtilisationBand !== 'not_applicable' && assessment.approxUtilisationBand !== 'unknown') {
+      const bandOver30 = assessment.approxUtilisationBand === '30_to_50' || assessment.approxUtilisationBand === 'over_50';
+      const trackedOver30 = utilPercent > 30;
+      if (bandOver30 !== trackedOver30) {
+        utilSummary += ' Tracked account data differs from your earlier self-assessment band — tracked balances are used here.';
+      }
+    }
     if (utilPercent > 30) {
       utilStatus = 'attention';
       paydownNeededPaise = computePaydownTo30Paise(agg.totalBalancePaise, agg.totalLimitPaise);
-      attentionItems.push(`Tracked revolving utilisation is ${utilPercent.toFixed(1)}% (above the 30% guideline).`);
+      const diffFormatted = formatINR(createMoneyPaise(paydownNeededPaise));
+      attentionItems.push(
+        `Tracked revolving utilisation is ${utilPercent.toFixed(1)}% (${diffFormatted} above the 30% guideline balance of ${target30Formatted}).`,
+      );
     } else if (utilPercent > 10) {
       utilStatus = 'moderate';
     } else {
@@ -453,9 +471,14 @@ export function evaluateCreditHealth(input: EvaluateCreditHealthInput): CreditHe
   }
 
   if (utilStatus === 'attention') {
+    const target30Paise = (agg.totalLimitPaise * 30n) / 100n;
+    const target30Text =
+      utilSource === 'tracked_accounts' && agg.totalLimitPaise > 0n
+        ? formatINR(createMoneyPaise(target30Paise))
+        : null;
     const paydownText =
-      paydownNeededPaise > 0n
-        ? `Pay ${formatINR(createMoneyPaise(paydownNeededPaise))} before your next statement closing date to bring aggregate revolving utilisation toward 30%.`
+      paydownNeededPaise > 0n && target30Text
+        ? `A balance of ${target30Text} corresponds to 30% utilisation (a difference of ${formatINR(createMoneyPaise(paydownNeededPaise))}). Consider reducing revolving balances based on your budget before the next statement date.`
         : 'Reduce revolving card balances before statement closing so reported utilisation moves below 30%.';
     recommendations.push({
       key: 'lower_aggregate_utilisation',
@@ -465,14 +488,14 @@ export function evaluateCreditHealth(input: EvaluateCreditHealthInput): CreditHe
       effortLabel: '10 min effort',
       summary:
         utilSource === 'tracked_accounts' && utilPercent !== null
-          ? `Your tracked active revolving accounts are at ${utilPercent.toFixed(1)}% utilisation, above the 30% educational guideline.`
+          ? `Your tracked active revolving accounts are at ${utilPercent.toFixed(1)}% utilisation (${formatINR(createMoneyPaise(agg.totalBalancePaise))} of ${formatINR(createMoneyPaise(agg.totalLimitPaise))}), above the 30% educational guideline.`
           : `Your self-reported utilisation (${utilHeadline}) is above the 30% educational guideline.`,
       suggestedAction: paydownText,
-      whyItMatters: 'Unlike past missed payments, utilisation updates as lenders report new statement balances, making it a practical habit lever.',
+      whyItMatters: 'The 30% guideline is an educational benchmark (not a guaranteed bureau threshold). Unlike past missed payments, utilisation updates as lenders report new statement balances.',
       steps: [
         'Check each active credit card’s current unbilled balance before the statement closing date.',
-        paydownNeededPaise > 0n
-          ? `Plan a payment of roughly ${formatINR(createMoneyPaise(paydownNeededPaise))} across your highest-utilisation card first.`
+        paydownNeededPaise > 0n && target30Text
+          ? `Review a realistic reduction target of up to ${formatINR(createMoneyPaise(paydownNeededPaise))} (bringing total balance toward ${target30Text}) without borrowing more.`
           : 'Direct extra payments toward the card with the highest percentage of its limit used.',
         'Avoid adding non-essential spending to revolving cards until balances settle below 30%.',
       ],

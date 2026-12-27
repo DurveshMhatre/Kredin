@@ -130,7 +130,11 @@ export class CreditAccountsController {
   async list(
     @CurrentUser() user: AuthUser,
     @Query('includeArchived') includeArchived?: string,
-  ): Promise<{ items: CreditAccountDto[] }> {
+    @Query('accountType') accountType?: string,
+    @Query('q') q?: string,
+    @Query('limit') limitRaw?: string,
+    @Query('offset') offsetRaw?: string,
+  ): Promise<{ items: CreditAccountDto[]; total: number; limit: number | null; offset: number }> {
     const rows = await this.database.withUserContext(user.userId, async (tx) =>
       tx
         .select()
@@ -139,12 +143,25 @@ export class CreditAccountsController {
         .orderBy(desc(creditAccounts.updatedAt)),
     );
 
-    const filtered =
-      includeArchived === 'true'
-        ? rows
-        : rows.filter((r) => r.accountStatus !== 'archived');
+    const search = q?.trim().toLowerCase() ?? '';
+    const typeFilter = accountType?.trim() ?? '';
+    const filtered = rows.filter((r) => {
+      if (includeArchived !== 'true' && r.accountStatus === 'archived') return false;
+      if (typeFilter && r.accountType !== typeFilter) return false;
+      if (search) {
+        const hay = `${r.displayName} ${r.providerName ?? ''} ${r.accountType}`.toLowerCase();
+        if (!hay.includes(search)) return false;
+      }
+      return true;
+    });
 
-    return { items: filtered.map(serializeAccount) };
+    const total = filtered.length;
+    const offset = Math.max(0, Number.parseInt(offsetRaw ?? '0', 10) || 0);
+    const parsedLimit = limitRaw !== undefined ? Number.parseInt(limitRaw, 10) : NaN;
+    const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? Math.min(parsedLimit, 200) : null;
+    const page = limit !== null ? filtered.slice(offset, offset + limit) : filtered.slice(offset);
+
+    return { items: page.map(serializeAccount), total, limit, offset };
   }
 
   @Post()

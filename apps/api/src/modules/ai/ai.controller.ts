@@ -133,6 +133,28 @@ function serializePlan(row: AiPlanRow): AiPlanDto {
   });
 }
 
+const ALLOWED_ACTION_CATEGORIES = new Set([
+  'credit_utilisation',
+  'payment_habits',
+  'credit_report',
+  'credit_enquiries',
+  'overdue_payments',
+  'credit_education',
+  'general',
+]);
+
+function normalizeActionCategory(raw: unknown): string {
+  const value = String(raw ?? 'general').trim().toLowerCase();
+  if (ALLOWED_ACTION_CATEGORIES.has(value)) return value;
+  if (value.includes('util')) return 'credit_utilisation';
+  if (value.includes('pay') || value.includes('emi')) return 'payment_habits';
+  if (value.includes('report') || value.includes('disput')) return 'credit_report';
+  if (value.includes('enquir') || value.includes('inquir') || value.includes('applic')) return 'credit_enquiries';
+  if (value.includes('overdue') || value.includes('delinq')) return 'overdue_payments';
+  if (value.includes('educ') || value.includes('learn')) return 'credit_education';
+  return 'general';
+}
+
 function startOfTodayUtc(): Date {
   const now = new Date();
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
@@ -254,6 +276,25 @@ export class AiController {
         lines.push(
           `Aggregate revolving utilisation (non-sample): ${evalResult.aggregateUtilisationPercent.toFixed(1)}% (${formatINR(createMoneyPaise(evalResult.totalRevolvingBalancePaise))} of ${formatINR(createMoneyPaise(evalResult.totalRevolvingLimitPaise))}).`,
         );
+        if (evalResult.totalRevolvingLimitPaise > 0n) {
+          const target30 = (evalResult.totalRevolvingLimitPaise * 30n) / 100n;
+          const diff = evalResult.totalRevolvingBalancePaise > target30
+            ? evalResult.totalRevolvingBalancePaise - target30
+            : 0n;
+          lines.push(
+            `30% educational guideline balance: ${formatINR(createMoneyPaise(target30))}${diff > 0n ? ` (difference: ${formatINR(createMoneyPaise(diff))})` : ' (already within 30%)'}.`,
+          );
+        }
+      }
+      if (evalResult.recommendations.length > 0) {
+        const primary = evalResult.recommendations[0];
+        lines.push(`Primary deterministic recommendation: ${primary.title} — ${primary.triggerReason}`);
+      }
+      const unassessed = evalResult.factors
+        .filter((f) => f.status === 'not_assessed')
+        .map((f) => f.title);
+      if (unassessed.length > 0) {
+        lines.push(`Unassessed factors (do NOT assume values for these): ${unassessed.join(', ')}.`);
       }
       if (latestScore) {
         lines.push(`User-entered latest score (${latestScore.scoreSource}, NOT verified bureau): ${latestScore.score}.`);
@@ -767,7 +808,7 @@ export class AiController {
         description: String(a.description ?? 'Educational step').slice(0, 500),
         priority: (a.priority === 'high' || a.priority === 'low' ? a.priority : 'medium') as 'high' | 'medium' | 'low',
         timeframe: String(a.timeframe ?? 'This month').slice(0, 60),
-        category: String(a.category ?? 'general'),
+        category: normalizeActionCategory(a.category),
         accepted: false,
         actionId: null,
       }));
@@ -825,17 +866,37 @@ export class AiController {
         throw new NotFoundException({ code: 'PLAN_NOT_FOUND', message: 'Plan not found' });
       }
 
+      const existingOpenActions = await tx
+        .select({ id: creditActions.id, title: creditActions.title })
+        .from(creditActions)
+        .where(
+          and(
+            eq(creditActions.userId, user.userId),
+            sql`${creditActions.status} IN ('todo', 'in_progress')`,
+          ),
+        );
+      const openByTitle = new Map(
+        existingOpenActions.map((row) => [row.title.trim().toLowerCase(), row.id]),
+      );
+
       const nextActions = [...plan.proposedActions];
       for (const idx of parsed.data.actionIndexes) {
         const item = nextActions[idx];
         if (!item || item.accepted) continue;
+
+        const normalizedTitle = item.title.trim().toLowerCase();
+        const existingId = openByTitle.get(normalizedTitle);
+        if (existingId) {
+          nextActions[idx] = { ...item, accepted: true, actionId: existingId };
+          continue;
+        }
 
         const [createdAction] = await tx
           .insert(creditActions)
           .values({
             userId: user.userId,
             title: item.title,
-            category: item.category,
+            category: normalizeActionCategory(item.category),
             priority: item.priority,
             status: 'todo',
             note: `${item.description} (${item.timeframe})`.slice(0, 500),
@@ -843,6 +904,7 @@ export class AiController {
           .returning();
 
         if (createdAction) {
+          openByTitle.set(normalizedTitle, createdAction.id);
           await tx.insert(creditActionHistory).values({
             userId: user.userId,
             actionId: createdAction.id,
