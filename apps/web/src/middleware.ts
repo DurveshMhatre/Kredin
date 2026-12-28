@@ -30,6 +30,12 @@ function isProtectedPath(pathname: string): boolean {
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  // Forward stray Supabase PKCE auth codes that land on `/` directly to `/auth/callback`.
+  if (pathname === '/' && request.nextUrl.searchParams.has('code')) {
+    const callbackUrl = request.nextUrl.clone();
+    callbackUrl.pathname = '/auth/callback';
+    return NextResponse.redirect(callbackUrl);
+  }
   const isProtected = isProtectedPath(pathname);
   const intended = `${pathname}${request.nextUrl.search}`;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -116,6 +122,7 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    '/',
     '/dashboard/:path*',
     '/health/:path*',
     '/recommendations/:path*',

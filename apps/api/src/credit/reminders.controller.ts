@@ -159,6 +159,27 @@ export class RemindersController {
     return serializeReminder(created);
   }
 
+  @Get(':id')
+  async getOne(
+    @CurrentUser() user: AuthUser,
+    @Param('id') id: string,
+  ): Promise<ReminderDto> {
+    if (!UuidSchema.safeParse(id).success) {
+      throw new BadRequestException({ code: 'INVALID_ID', message: 'Reminder id must be a valid UUID' });
+    }
+    const [row] = await this.database.withUserContext(user.userId, async (tx) =>
+      tx
+        .select()
+        .from(reminders)
+        .where(and(eq(reminders.id, id), eq(reminders.userId, user.userId)))
+        .limit(1),
+    );
+    if (!row) {
+      throw new NotFoundException({ code: 'REMINDER_NOT_FOUND', message: 'Reminder not found' });
+    }
+    return serializeReminder(row);
+  }
+
   @Patch(':id')
   async update(
     @CurrentUser() user: AuthUser,

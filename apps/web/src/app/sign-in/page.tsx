@@ -117,7 +117,7 @@ export default function SignInPage() {
         type="button"
         disabled={loading}
         onClick={() => void handleGoogle()}
-        className="w-full inline-flex items-center justify-center gap-sm px-md py-sm min-h-[46px] rounded-full glass-soft border border-border text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors disabled:opacity-60"
+        className="w-full inline-flex items-center justify-center gap-sm px-md py-xs min-h-[42px] rounded-full glass-soft border border-border text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors disabled:opacity-60"
       >
         <GoogleIcon />
         <span>Continue with Google</span>
@@ -129,12 +129,14 @@ export default function SignInPage() {
         <div className="flex-1 h-px bg-border" />
       </div>
 
-      <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-md">
+      <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-sm sm:gap-md">
         <label className="flex flex-col gap-xs">
           <span className="font-label text-label-md text-on-surface">Email address</span>
           <div className="relative flex items-center">
             <span className="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
             <input
+              id="signin-email"
+              name="email"
               type="email"
               required
               autoComplete="email"
@@ -152,6 +154,7 @@ export default function SignInPage() {
             <span className="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
             <input
               id="signin-password"
+              name="password"
               type={showPassword ? 'text' : 'password'}
               required
               autoComplete="current-password"
@@ -189,7 +192,7 @@ export default function SignInPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[46px] rounded-full bg-primary text-on-primary font-label text-label-lg shadow-card hover:opacity-95 hover:-translate-y-px transition-all disabled:opacity-60 disabled:pointer-events-none"
+          className="w-full inline-flex items-center justify-center gap-sm px-lg py-xs min-h-[42px] rounded-full bg-primary text-on-primary font-label text-label-lg shadow-card hover:opacity-95 hover:-translate-y-px transition-all disabled:opacity-60 disabled:pointer-events-none"
         >
           {loading ? 'Signing in…' : 'Sign in'}
         </button>

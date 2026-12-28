@@ -219,6 +219,27 @@ export class ActionsController {
     return serializeAction(created);
   }
 
+  @Get(':id')
+  async getOne(
+    @CurrentUser() user: AuthUser,
+    @Param('id') id: string,
+  ): Promise<CreditActionDto> {
+    if (!UuidSchema.safeParse(id).success) {
+      throw new BadRequestException({ code: 'INVALID_ID', message: 'Action id must be a valid UUID' });
+    }
+    const [row] = await this.database.withUserContext(user.userId, async (tx) =>
+      tx
+        .select()
+        .from(creditActions)
+        .where(and(eq(creditActions.id, id), eq(creditActions.userId, user.userId)))
+        .limit(1),
+    );
+    if (!row) {
+      throw new NotFoundException({ code: 'ACTION_NOT_FOUND', message: 'Action not found' });
+    }
+    return serializeAction(row);
+  }
+
   @Patch(':id')
   async update(
     @CurrentUser() user: AuthUser,

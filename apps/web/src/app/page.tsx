@@ -8,43 +8,43 @@ export default function LandingPage() {
   const sampleLimit = formatINR(createMoneyPaise(12000000n)); // ₹1,20,000
 
   return (
-    <div className="min-h-screen flex flex-col text-on-background relative overflow-hidden">
+    <div className="min-h-screen flex flex-col text-on-background relative overflow-x-hidden">
       <div className="pointer-events-none fixed -top-24 -right-20 w-[28rem] h-[28rem] rounded-full bg-clear-blue/25 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none fixed top-[30rem] -left-24 w-[26rem] h-[26rem] rounded-full bg-ocean-blue/20 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none fixed -bottom-28 right-[10%] w-[24rem] h-[24rem] rounded-full bg-deep-atlantic/20 blur-3xl" aria-hidden="true" />
       {/* Public Navigation Header */}
       <header className="sticky top-0 z-30 px-md lg:px-lg pt-md">
-        <div className="max-w-[1200px] mx-auto glass rounded-full px-md lg:px-lg h-16 flex items-center justify-between gap-md">
-          <Link href="/" aria-label="CreditCompass home" className="inline-flex items-center gap-sm rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+        <div className="max-w-[1200px] mx-auto glass rounded-full px-md lg:px-lg h-16 flex items-center justify-between gap-sm lg:gap-md">
+          <Link href="/" aria-label="CreditCompass home" className="inline-flex items-center gap-sm shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <BrandLockup size={34} tagline />
           </Link>
 
-          <nav aria-label="Public navigation" className="hidden md:flex items-center gap-1">
-            <a href="#features" className="px-md py-xs rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors">
+          <nav aria-label="Public navigation" className="hidden lg:flex items-center gap-1 shrink-0">
+            <a href="#features" className="whitespace-nowrap px-md py-xs rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors">
               Features
             </a>
-            <a href="#how-it-works" className="px-md py-xs rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors">
+            <a href="#how-it-works" className="whitespace-nowrap px-md py-xs rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors">
               How It Works
             </a>
-            <a href="#education" className="px-md py-xs rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors">
+            <a href="#education" className="whitespace-nowrap px-md py-xs rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors">
               Credit Education
             </a>
-            <a href="#trust" className="px-md py-xs rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors">
+            <a href="#trust" className="whitespace-nowrap px-md py-xs rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors">
               About
             </a>
           </nav>
 
-          <div className="flex items-center gap-sm">
+          <div className="flex items-center gap-xs sm:gap-sm shrink-0">
             <QuickThemeToggle />
             <Link
               href="/sign-in"
-              className="hidden sm:inline-flex items-center justify-center px-md py-sm min-h-[40px] rounded-full font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors"
+              className="hidden sm:inline-flex items-center justify-center whitespace-nowrap px-md py-sm min-h-[40px] rounded-full font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors"
             >
               Sign In
             </Link>
             <Link
               href="/sign-up"
-              className="inline-flex items-center justify-center gap-xs px-md py-sm min-h-[40px] rounded-full bg-primary text-on-primary font-label text-label-lg shadow-card hover:opacity-95 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+              className="inline-flex items-center justify-center whitespace-nowrap gap-xs px-md py-sm min-h-[40px] rounded-full bg-primary text-on-primary font-label text-label-lg shadow-card hover:opacity-95 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
             >
               Get Started
             </Link>
@@ -55,23 +55,23 @@ export default function LandingPage() {
       <main className="flex-1">
         {/* Hero Section ? Ocean Glass */}
         <section className="px-md lg:px-lg pt-md lg:pt-lg">
-          <div className="max-w-[1200px] mx-auto ocean-hero relative overflow-hidden rounded-2xl lg:rounded-[32px] px-lg py-2xl sm:px-xl lg:px-2xl lg:py-3xl">
+          <div className="max-w-[1200px] mx-auto ocean-hero relative overflow-hidden rounded-2xl lg:rounded-[28px] px-lg py-xl sm:px-xl lg:px-xl lg:py-2xl xl:px-2xl">
             <div className="absolute -top-28 -right-20 w-[26rem] h-[26rem] rounded-full bg-sky/35 blur-3xl" aria-hidden="true" />
             <div className="absolute -bottom-36 -left-24 w-[30rem] h-[30rem] rounded-full bg-secondary/40 blur-3xl" aria-hidden="true" />
             <div className="absolute inset-0 opacity-[0.08]" aria-hidden="true" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '28px 28px' }} />
 
-            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center">
-              <div className="lg:col-span-6 flex flex-col gap-lg">
+            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl items-center">
+              <div className="lg:col-span-6 min-w-0 flex flex-col gap-md lg:gap-lg">
                 <div className="ocean-pill self-start px-md py-xs">
                   <span className="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
                   <span className="font-label text-label-md">Educational credit health platform · India ({SCORE_RANGE.min}–{SCORE_RANGE.max})</span>
                 </div>
 
-                <h1 className="font-headline text-display-lg-mobile lg:text-[52px] lg:leading-[58px] font-bold tracking-[-0.9px] text-white">
+                <h1 className="font-headline text-[30px] leading-[36px] sm:text-[36px] sm:leading-[42px] lg:text-[42px] lg:leading-[48px] xl:text-[48px] xl:leading-[54px] font-bold tracking-[-0.8px] text-white">
                   Take control of your credit health.
                 </h1>
 
-                <p className="font-body text-body-lg text-white/80 max-w-xl">
+                <p className="font-body text-body-md lg:text-body-lg text-white/80 max-w-xl">
                   Understand your credit profile, spot the habits shaping your utilisation and payment history,
                   and follow clear, educational steps to build a healthier credit future in India.
                 </p>
@@ -120,11 +120,11 @@ export default function LandingPage() {
               </div>
 
               {/* Glass product preview */}
-              <div className="lg:col-span-6">
-                <div className="glass rounded-2xl p-md lg:p-lg !bg-white/10 !border-white/20 text-white shadow-floating">
-                  <div className="flex items-center justify-between gap-sm mb-md">
+              <div className="lg:col-span-6 min-w-0">
+                <div className="glass rounded-2xl p-md lg:p-lg !bg-white/10 !border-white/20 text-white shadow-floating overflow-hidden">
+                  <div className="flex flex-wrap items-center justify-between gap-xs mb-md">
                     <span className="font-label text-label-md text-white/80">CreditCompass Preview</span>
-                    <span className="ocean-pill px-sm py-xs font-label text-label-md">Illustrative sample data</span>
+                    <span className="ocean-pill px-sm py-xs font-label text-label-md whitespace-nowrap">Illustrative sample data</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-md mb-md">
@@ -384,7 +384,7 @@ export default function LandingPage() {
           <div className="flex flex-wrap items-center gap-lg font-label text-label-md opacity-90">
             <a href="#features" className="hover:underline">Features</a>
             <a href="#how-it-works" className="hover:underline">How It Works</a>
-            <a href="#education" className="hover:underline">Credit Academy</a>
+            <Link href="/academy" className="hover:underline">Credit Academy</Link>
             <a href="#trust" className="hover:underline">Privacy &amp; Security</a>
             <Link href="/privacy" className="hover:underline">Privacy Policy</Link>
             <Link href="/terms" className="hover:underline">Terms &amp; Conditions</Link>

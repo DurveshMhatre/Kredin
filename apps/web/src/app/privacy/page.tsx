@@ -55,9 +55,11 @@ export default function PrivacyPolicyPage() {
                 and report-issue notes you choose to record.
               </li>
               <li>
-                <strong>Device session metadata:</strong> A random per-device key, platform
-                (`web`, `android`, or `ios`), device label, and last-active timestamp to display
-                your active signed-in devices.
+                <strong>Device session metadata:</strong> A random per-device key, platform (
+                <code className="font-mono text-[13px] text-on-surface">web</code>,{' '}
+                <code className="font-mono text-[13px] text-on-surface">android</code>, or{' '}
+                <code className="font-mono text-[13px] text-on-surface">ios</code>), device label,
+                and last-active timestamp to display your active signed-in devices.
               </li>
               <li>
                 <strong>AI Coach (optional):</strong> Educational questions you ask. Personalised

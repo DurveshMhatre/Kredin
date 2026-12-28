@@ -1,12 +1,19 @@
-import {
-  GoogleSignin,
-  isErrorWithCode,
-  isSuccessResponse,
-  statusCodes,
-} from '@react-native-google-signin/google-signin';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { Platform } from 'react-native';
 import { getSupabaseMobileClient } from './supabase';
+
+type GoogleSigninModule = typeof import('@react-native-google-signin/google-signin');
+
+function loadGoogleSigninModule(): GoogleSigninModule | null {
+  try {
+    // Load lazily so Expo Go (which lacks the native RNGoogleSignin TurboModule)
+    // does not crash at module evaluation time when rendering sign-in / sign-up.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return require('@react-native-google-signin/google-signin') as GoogleSigninModule;
+  } catch {
+    return null;
+  }
+}
 
 export type GoogleOAuthResult =
   | { ok: true }
@@ -26,13 +33,13 @@ function getGoogleWebClientId(): string | null {
 
 let configuredWebClientId: string | null = null;
 
-function configureGoogleSignin(webClientId: string): void {
+function configureGoogleSignin(mod: GoogleSigninModule, webClientId: string): void {
   if (configuredWebClientId === webClientId) {
     return;
   }
   // Only the public Web client ID is required on Android to request an ID token.
   // Never configure or bundle a client secret or service-role key in the app.
-  GoogleSignin.configure({ webClientId });
+  mod.GoogleSignin.configure({ webClientId });
   configuredWebClientId = webClientId;
 }
 
@@ -76,8 +83,18 @@ export async function signInWithGoogleOAuth(): Promise<GoogleOAuthResult> {
     };
   }
 
+  const googleModule = loadGoogleSigninModule();
+  if (!googleModule) {
+    return {
+      ok: false,
+      message:
+        'Google sign-in native module is unavailable in this build. Use a development or preview APK build.',
+    };
+  }
+  const { GoogleSignin, isErrorWithCode, isSuccessResponse, statusCodes } = googleModule;
+
   try {
-    configureGoogleSignin(webClientId);
+    configureGoogleSignin(googleModule, webClientId);
 
     const playServicesAvailable = await GoogleSignin.hasPlayServices({
       showPlayServicesUpdateDialog: true,

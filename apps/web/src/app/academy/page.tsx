@@ -46,10 +46,13 @@ export default function CreditAcademyPage() {
     >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-md">
         <input
+          id="academy-search"
+          name="q"
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search guides (e.g., utilisation, statement date)..."
+          aria-label="Search Credit Academy guides"
           className="w-full md:max-w-md rounded border border-border glass-soft px-md py-sm text-body-md text-on-surface"
         />
         <Link

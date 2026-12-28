@@ -129,7 +129,7 @@ export default function SignUpPage() {
         type="button"
         disabled={loading}
         onClick={() => void handleGoogle()}
-        className="w-full inline-flex items-center justify-center gap-sm px-md py-sm min-h-[46px] rounded-full glass-soft border border-border text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors disabled:opacity-60"
+        className="w-full inline-flex items-center justify-center gap-sm px-md py-xs min-h-[42px] rounded-full glass-soft border border-border text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors disabled:opacity-60"
       >
         <GoogleIcon />
         <span>Continue with Google</span>
@@ -141,10 +141,12 @@ export default function SignUpPage() {
         <div className="flex-1 h-px bg-border" />
       </div>
 
-      <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-md">
-        <label className="flex flex-col gap-xs">
-          <span className="font-label text-label-md text-on-surface">Full name</span>
+      <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-sm sm:gap-md">
+        <div className="flex flex-col gap-xs">
+          <label htmlFor="signup-full-name" className="font-label text-label-md text-on-surface">Full name</label>
           <input
+            id="signup-full-name"
+            name="fullName"
             type="text"
             required
             autoComplete="name"
@@ -153,13 +155,15 @@ export default function SignUpPage() {
             placeholder="Your full name"
             className="w-full rounded border border-border glass-soft px-md py-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary"
           />
-        </label>
+        </div>
 
-        <label className="flex flex-col gap-xs">
-          <span className="font-label text-label-md text-on-surface">Email address</span>
+        <div className="flex flex-col gap-xs">
+          <label htmlFor="signup-email" className="font-label text-label-md text-on-surface">Email address</label>
           <div className="relative flex items-center">
             <span className="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
             <input
+              id="signup-email"
+              name="email"
               type="email"
               required
               autoComplete="email"
@@ -169,13 +173,15 @@ export default function SignUpPage() {
               className="w-full rounded border border-border glass-soft pl-10 pr-md py-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary"
             />
           </div>
-        </label>
+        </div>
 
-        <label className="flex flex-col gap-xs">
-          <span className="font-label text-label-md text-on-surface">Password</span>
+        <div className="flex flex-col gap-xs">
+          <label htmlFor="signup-password" className="font-label text-label-md text-on-surface">Password</label>
           <div className="relative flex items-center">
             <span className="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
             <input
+              id="signup-password"
+              name="password"
               type={showPwd ? 'text' : 'password'}
               required
               minLength={8}
@@ -196,13 +202,15 @@ export default function SignUpPage() {
               </span>
             </button>
           </div>
-        </label>
+        </div>
 
-        <label className="flex flex-col gap-xs">
-          <span className="font-label text-label-md text-on-surface">Confirm password</span>
+        <div className="flex flex-col gap-xs">
+          <label htmlFor="signup-confirm-password" className="font-label text-label-md text-on-surface">Confirm password</label>
           <div className="relative flex items-center">
             <span className="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock_reset</span>
             <input
+              id="signup-confirm-password"
+              name="confirmPassword"
               type={showPwd ? 'text' : 'password'}
               required
               minLength={8}
@@ -213,10 +221,12 @@ export default function SignUpPage() {
               className="w-full rounded border border-border glass-soft pl-10 pr-md py-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary"
             />
           </div>
-        </label>
+        </div>
 
         <label className="flex items-start gap-sm cursor-pointer pt-xs">
           <input
+            id="signup-terms"
+            name="acceptedTerms"
             type="checkbox"
             checked={accepted}
             onChange={(e) => setAccepted(e.target.checked)}
@@ -241,7 +251,7 @@ export default function SignUpPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[46px] rounded-full bg-primary text-on-primary font-label text-label-lg shadow-card hover:opacity-95 hover:-translate-y-px transition-all disabled:opacity-60 disabled:pointer-events-none"
+          className="w-full inline-flex items-center justify-center gap-sm px-lg py-xs min-h-[42px] rounded-full bg-primary text-on-primary font-label text-label-lg shadow-card hover:opacity-95 hover:-translate-y-px transition-all disabled:opacity-60 disabled:pointer-events-none"
         >
           {loading ? 'Creating account…' : 'Create account'}
         </button>

@@ -174,9 +174,9 @@ export function AppShell({
   return (
     <div className="min-h-screen flex text-on-background">
       {/* Desktop glass sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:justify-between w-64 shrink-0 glass-strong backdrop-blur-2xl border-y-0 border-l-0 rounded-none sticky top-0 h-screen overflow-y-auto">
+      <aside className="hidden lg:flex lg:flex-col lg:justify-between w-60 xl:w-64 shrink-0 glass-strong backdrop-blur-2xl border-y-0 border-l-0 rounded-none sticky top-0 h-screen overflow-y-auto">
         <div>
-          <div className="h-[76px] px-lg flex items-center border-b border-border/60">
+          <div className="h-[64px] xl:h-[72px] px-md xl:px-lg flex items-center border-b border-border/60">
             <Link
               href="/dashboard"
               className="inline-flex items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
@@ -228,7 +228,7 @@ export function AppShell({
 
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 min-h-[76px] glass backdrop-blur-2xl border-x-0 border-t-0 rounded-none px-md lg:px-xl flex items-center justify-between gap-md">
+        <header className="sticky top-0 z-20 min-h-[64px] xl:min-h-[72px] glass backdrop-blur-2xl border-x-0 border-t-0 rounded-none px-md md:px-lg xl:px-xl flex items-center justify-between gap-md">
           <div className="flex items-center gap-sm min-w-0">
             <button
               type="button"
@@ -269,11 +269,11 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 p-md lg:px-xl lg:py-lg max-w-[1320px] w-full mx-auto flex flex-col gap-lg">
+        <main className="flex-1 px-md py-md md:px-lg lg:px-lg lg:py-md xl:px-xl xl:py-lg max-w-[1200px] xl:max-w-[1280px] w-full mx-auto flex flex-col gap-md xl:gap-lg">
           {(title || subtitle) && (
             <div className="flex flex-col gap-xs">
-              <h1 className="font-headline text-headline-lg text-primary">{title}</h1>
-              {subtitle && <p className="font-body text-body-md text-on-surface-variant max-w-3xl">{subtitle}</p>}
+              <h1 className="font-headline text-[22px] leading-[28px] sm:text-[24px] sm:leading-[30px] xl:text-headline-lg text-primary">{title}</h1>
+              {subtitle && <p className="font-body text-body-sm sm:text-body-md text-on-surface-variant max-w-3xl">{subtitle}</p>}
             </div>
           )}
           {children}
