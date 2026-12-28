@@ -4,10 +4,11 @@ title = "CreditCompass gitleaks configuration"
 useDefault = true
 
 [allowlist]
-description = "Exclude gitignored build outputs and synthetic guardrails red-team fixtures"
+description = "Exclude gitignored build outputs, synthetic guardrails red-team fixtures, and public Firebase client config"
 paths = [
   '''node_modules/''',
   '''\.next/''',
   '''dist/''',
   '''\.guardrails/toolkit/redteam/corpus\.json$''',
+  '''apps/mobile/google-services\.json$''',
 ]
