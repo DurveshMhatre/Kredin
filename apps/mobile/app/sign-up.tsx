@@ -57,7 +57,7 @@ export default function SignUpScreen() {
         password,
         options: {
           data: { full_name: fullName.trim() },
-          emailRedirectTo: 'creditcompass://auth/callback',
+          emailRedirectTo: 'kredin://auth/callback',
         },
       });
       if (signUpError) {
@@ -193,7 +193,7 @@ export default function SignUpScreen() {
       </View>
       <GoogleSignInButton onPress={() => void handleGoogle()} loading={loading} />
       <StitchText variant="bodySm" color={stitchColors.lightOnSurfaceVariant} align="center">
-        By continuing you agree to use CreditCompass for educational purposes. We never ask for account numbers or SSN.
+        By continuing you agree to use Kredin for educational purposes. We never ask for account numbers or SSN.
       </StitchText>
     </AuthLayout>
   );

@@ -297,7 +297,7 @@ export default function CreditHealthPage() {
                   />
                 </div>
                 <p className="font-body text-body-sm text-on-surface-variant">
-                  Entries are self-reported, app-estimated or illustrative samples. CreditCompass does not guarantee score changes.{' '}
+                  Entries are self-reported, app-estimated or illustrative samples. Kredin does not guarantee score changes.{' '}
                   <Link href="/scores" className="text-secondary-text underline underline-offset-2">
                     Manage score entries
                   </Link>

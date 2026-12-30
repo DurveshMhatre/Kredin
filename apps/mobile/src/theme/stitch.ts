@@ -1,7 +1,7 @@
 import type { TextStyle, ViewStyle } from 'react-native';
 
 /**
- * CreditCompass Ocean Glass palette.
+ * Kredin Ocean Glass palette.
  *
  * The exported `stitchColors` object is backed by live getters so existing
  * components read the active light/dark palette during render. Module-level

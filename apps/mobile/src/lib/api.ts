@@ -29,10 +29,10 @@ export interface CreateMobileApiClientOptions {
 export function createMobileApiClient(options: CreateMobileApiClientOptions): MobileApiClient {
   const baseUrl = options.baseUrl ?? MOBILE_API_BASE_URL;
   if (!baseUrl) {
-    throw new Error('CreditCompass API URL is not configured for this build.');
+    throw new Error('Kredin API URL is not configured for this build.');
   }
   if (!__DEV__ && !/^https:\/\//i.test(baseUrl)) {
-    throw new Error('CreditCompass API URL must use HTTPS in production builds.');
+    throw new Error('Kredin API URL must use HTTPS in production builds.');
   }
   const client = createApiClient({
     baseUrl,
@@ -181,7 +181,7 @@ export function getApiErrorMessage(err: unknown, fallback: string): string {
   if (err instanceof ApiClientError) {
     if (err.status === 401) return 'Your session has expired. Please sign in again.';
     if (err.code === 'NETWORK_ERROR') {
-      return 'Unable to reach CreditCompass. Check your connection and try again.';
+      return 'Unable to reach Kredin. Check your connection and try again.';
     }
     if (err.code === 'TIMEOUT') return 'The request timed out. Please try again.';
     if (err.code === 'INVALID_RESPONSE') {

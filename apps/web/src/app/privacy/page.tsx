@@ -2,15 +2,15 @@ import Link from 'next/link';
 import { BrandLockup } from '@/components/StitchUI';
 
 export const metadata = {
-  title: 'Privacy Policy — CreditCompass',
-  description: 'How CreditCompass collects, uses, protects, and deletes your information.',
+  title: 'Privacy Policy — Kredin',
+  description: 'How Kredin collects, uses, protects, and deletes your information.',
 };
 
 export default function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen bg-surface text-on-surface">
       <header className="max-w-3xl mx-auto px-6 py-6 flex items-center justify-between gap-4">
-        <Link href="/" className="inline-flex items-center" aria-label="CreditCompass home">
+        <Link href="/" className="inline-flex items-center" aria-label="Kredin home">
           <BrandLockup size={32} />
         </Link>
         <div className="flex items-center gap-4 text-label-md font-label">
@@ -28,15 +28,15 @@ export default function PrivacyPolicyPage() {
           <div className="space-y-2 border-b border-border/70 pb-5">
             <h1 className="font-headline text-headline-lg text-on-surface">Privacy Policy</h1>
             <p className="font-body text-body-sm text-on-surface-variant">
-              Effective date: 26 December 2026 · CreditCompass (India)
+              Effective date: 26 December 2026 · Kredin (India)
             </p>
           </div>
 
           <section className="space-y-2">
             <h2 className="font-headline text-headline-sm text-on-surface">1. Who we are</h2>
             <p className="font-body text-body-md text-on-surface-variant leading-relaxed">
-              CreditCompass is an educational credit-health platform built for Indian users.
-              CreditCompass is <strong>not</strong> a credit bureau, lender, bank, or financial
+              Kredin is an educational credit-health platform built for Indian users.
+              Kredin is <strong>not</strong> a credit bureau, lender, bank, or financial
               advisor, and does not pull official credit reports from CIBIL, Experian, Equifax, or
               CRIF.
             </p>
@@ -94,7 +94,7 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-2">
             <h2 className="font-headline text-headline-sm text-on-surface">5. Data deletion &amp; your rights</h2>
             <p className="font-body text-body-md text-on-surface-variant leading-relaxed">
-              You can permanently delete your account and associated CreditCompass data at any time
+              You can permanently delete your account and associated Kredin data at any time
               from <strong>Settings → Delete account</strong>. Deletion removes your profile,
               tracked records, reminders, action plans, AI conversations, active session entries,
               and authentication identity.
@@ -104,7 +104,7 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-2">
             <h2 className="font-headline text-headline-sm text-on-surface">6. Changes to this policy</h2>
             <p className="font-body text-body-md text-on-surface-variant leading-relaxed">
-              We may update this Privacy Policy as CreditCompass evolves. Updates will be reflected
+              We may update this Privacy Policy as Kredin evolves. Updates will be reflected
               on this page with a revised effective date.
             </p>
           </section>

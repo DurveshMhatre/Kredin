@@ -15,7 +15,7 @@ export default function LandingPage() {
       {/* Public Navigation Header */}
       <header className="sticky top-0 z-30 px-md lg:px-lg pt-md">
         <div className="max-w-[1200px] mx-auto glass rounded-full px-md lg:px-lg h-16 flex items-center justify-between gap-sm lg:gap-md">
-          <Link href="/" aria-label="CreditCompass home" className="inline-flex items-center gap-sm shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <Link href="/" aria-label="Kredin home" className="inline-flex items-center gap-sm shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <BrandLockup size={34} tagline />
           </Link>
 
@@ -123,7 +123,7 @@ export default function LandingPage() {
               <div className="lg:col-span-6 min-w-0">
                 <div className="glass rounded-2xl p-md lg:p-lg !bg-white/10 !border-white/20 text-white shadow-floating overflow-hidden">
                   <div className="flex flex-wrap items-center justify-between gap-xs mb-md">
-                    <span className="font-label text-label-md text-white/80">CreditCompass Preview</span>
+                    <span className="font-label text-label-md text-white/80">Kredin Preview</span>
                     <span className="ocean-pill px-sm py-xs font-label text-label-md whitespace-nowrap">Illustrative sample data</span>
                   </div>
 
@@ -195,11 +195,11 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* How CreditCompass Works */}
+        {/* How Kredin Works */}
         <section id="how-it-works" className="py-2xl lg:py-3xl">
           <div className="max-w-[1200px] mx-auto px-md lg:px-lg">
             <div className="max-w-2xl mb-xl">
-              <h2 className="font-headline text-headline-lg text-primary mb-sm">How CreditCompass works</h2>
+              <h2 className="font-headline text-headline-lg text-primary mb-sm">How Kredin works</h2>
               <p className="font-body text-body-lg text-on-surface-variant">
                 A structured, three-step approach to understanding what influences your credit health without guesswork.
               </p>
@@ -319,7 +319,7 @@ export default function LandingPage() {
               </div>
               <h2 className="font-headline text-headline-lg text-primary">Clear boundaries, zero hidden promises.</h2>
               <p className="font-body text-body-md text-on-surface-variant">
-                CreditCompass is an educational credit-health platform. We are not a credit bureau, we never guarantee
+                Kredin is an educational credit-health platform. We are not a credit bureau, we never guarantee
                 specific score increases, and we never sell your personal financial data.
               </p>
               <div className="glass-strong border border-border rounded-lg p-md flex items-start gap-sm">
@@ -336,25 +336,25 @@ export default function LandingPage() {
               <div className="divide-y divide-border glass overflow-hidden rounded-lg">
                 <details className="p-md" open>
                   <summary className="flex items-center justify-between cursor-pointer list-none font-title text-title-md text-on-surface">
-                    <span>Does using CreditCompass affect my credit score?</span>
+                    <span>Does using Kredin affect my credit score?</span>
                     <span className="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">expand_more</span>
                   </summary>
                   <p className="mt-sm font-body text-body-md text-on-surface-variant">
-                    No. Tracking self-reported scores, learning fundamentals, and logging report notes on CreditCompass never triggers a hard credit enquiry.
+                    No. Tracking self-reported scores, learning fundamentals, and logging report notes on Kredin never triggers a hard credit enquiry.
                   </p>
                 </details>
                 <details className="p-md">
                   <summary className="flex items-center justify-between cursor-pointer list-none font-title text-title-md text-on-surface">
-                    <span>Can CreditCompass change my credit bureau record?</span>
+                    <span>Can Kredin change my credit bureau record?</span>
                     <span className="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">expand_more</span>
                   </summary>
                   <p className="mt-sm font-body text-body-md text-on-surface-variant">
-                    No. CreditCompass helps you track potential discrepancies privately so you can file formal disputes directly with the relevant bureau or lender.
+                    No. Kredin helps you track potential discrepancies privately so you can file formal disputes directly with the relevant bureau or lender.
                   </p>
                 </details>
                 <details className="p-md">
                   <summary className="flex items-center justify-between cursor-pointer list-none font-title text-title-md text-on-surface">
-                    <span>Who is CreditCompass designed for?</span>
+                    <span>Who is Kredin designed for?</span>
                     <span className="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">expand_more</span>
                   </summary>
                   <p className="mt-sm font-body text-body-md text-on-surface-variant">
@@ -375,7 +375,7 @@ export default function LandingPage() {
               <span className="inline-flex items-center justify-center w-8 h-8 rounded-full glass">
                 <BrandMark size={26} />
               </span>
-              <span className="font-headline text-headline-sm">CreditCompass</span>
+              <span className="font-headline text-headline-sm">Kredin</span>
             </div>
             <p className="font-body text-body-sm opacity-80">
               Understand your credit. Navigate towards better credit health.

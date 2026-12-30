@@ -360,7 +360,7 @@ export default function DashboardScreen() {
       (value): value is string => typeof value === 'string' && value.trim().length > 0,
     ) ??
     user?.email ??
-    'CreditCompass Member';
+    'Kredin Member';
   const initials = getInitials(fullName);
   const greeting = `${getKolkataGreeting()}, ${displayName}.`;
   const dateLabel = formatKolkataLongDate();
@@ -453,7 +453,7 @@ export default function DashboardScreen() {
           {greeting}
         </StitchText>
         <StitchText variant="headlineMd" color={stitchColors.lightOnSurface} accessibilityRole="header" numberOfLines={1}>
-          CreditCompass
+          Kredin
         </StitchText>
       </View>
       <View style={styles.headerActions}>
@@ -1021,7 +1021,7 @@ export default function DashboardScreen() {
               style={styles.disclaimer}
             >
               Scores and insights are self-reported or illustrative — not official credit scores.
-              CreditCompass is educational only and does not access credit reports.
+              Kredin is educational only and does not access credit reports.
             </StitchText>
           </>
         )}

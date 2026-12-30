@@ -395,7 +395,7 @@ export default function AiCoachPage() {
                       </div>
                       <div className="min-w-0 max-w-prose glass-soft border border-border rounded-lg p-md flex flex-col gap-xs">
                         <span className="font-label text-label-md text-secondary-text">
-                          CreditCompass Coach {msg.provider ? `· ${msg.provider}` : ''}
+                          Kredin Coach {msg.provider ? `· ${msg.provider}` : ''}
                         </span>
                         <MarkdownContent content={msg.content} />
                         {msg.contextSummary && (

@@ -4,14 +4,14 @@ import { BrandMark, Icon, PageSection } from '@/components/StitchUI';
 
 const FAQS = [
   {
-    question: 'Is CreditCompass a credit bureau?',
+    question: 'Is Kredin a credit bureau?',
     answer:
-      'No. CreditCompass is an educational credit-health and habit-tracking platform. It does not issue official credit scores or modify credit records. Scores and reports you see are self-reported or clearly labelled illustrative samples.',
+      'No. Kredin is an educational credit-health and habit-tracking platform. It does not issue official credit scores or modify credit records. Scores and reports you see are self-reported or clearly labelled illustrative samples.',
   },
   {
-    question: 'Does CreditCompass guarantee a credit score increase?',
+    question: 'Does Kredin guarantee a credit score increase?',
     answer:
-      'No. CreditCompass helps you understand key credit factors such as payment consistency and utilisation so you can build stronger financial habits over time. Actual score outcomes vary by lender and bureau model.',
+      'No. Kredin helps you understand key credit factors such as payment consistency and utilisation so you can build stronger financial habits over time. Actual score outcomes vary by lender and bureau model.',
   },
   {
     question: 'How do I dispute an inaccuracy on my official credit report?',
@@ -21,7 +21,7 @@ const FAQS = [
   {
     question: 'Does my score stay private?',
     answer:
-      'Your account data is stored under your own authenticated session and row-level security. CreditCompass never asks for your credit bureau login credentials or fetches bureau reports on your behalf.',
+      'Your account data is stored under your own authenticated session and row-level security. Kredin never asks for your credit bureau login credentials or fetches bureau reports on your behalf.',
   },
 ];
 
@@ -46,7 +46,7 @@ export default function HelpPage() {
   return (
     <AppShell
       title="Help & Support"
-      subtitle="Answers to common questions about CreditCompass and where to find support."
+      subtitle="Answers to common questions about Kredin and where to find support."
     >
       <script
         type="application/ld+json"
@@ -57,7 +57,7 @@ export default function HelpPage() {
         <PageSection
           className="lg:col-span-2"
           title="Frequently asked questions"
-          subtitle="Clear answers about what CreditCompass does and does not do."
+          subtitle="Clear answers about what Kredin does and does not do."
         >
           <div className="flex flex-col divide-y divide-border">
             {FAQS.map((faq) => (
@@ -92,7 +92,7 @@ export default function HelpPage() {
           <PageSection title="Contacting support" subtitle="Support messaging is not enabled in this build.">
             <p className="font-body text-body-sm text-on-surface-variant">
               This build does not include a live support inbox or ticketing integration, so there is no message form
-              that could imply a reply is on its way. For account or product help, contact the CreditCompass team
+              that could imply a reply is on its way. For account or product help, contact the Kredin team
               through the channel you used to receive this build.
             </p>
           </PageSection>
@@ -100,7 +100,7 @@ export default function HelpPage() {
           <div className="flex items-start gap-sm rounded-lg border border-border bg-primary-container p-md">
             <BrandMark size={28} />
             <p className="font-body text-body-sm text-on-primary-container">
-              CreditCompass is educational and is not a credit bureau, lender or financial adviser. Your data stays
+              Kredin is educational and is not a credit bureau, lender or financial adviser. Your data stays
               under your control.
             </p>
           </div>

@@ -92,7 +92,7 @@ export default function SignInScreen() {
       footer={
         <View style={styles.footerRow}>
           <StitchText variant="bodySm" color={stitchColors.lightOnSurfaceVariant}>
-            New to CreditCompass?
+            New to Kredin?
           </StitchText>
           <Link href="/sign-up" asChild>
             <Pressable accessibilityRole="link" accessibilityLabel="Create an account" hitSlop={8}>
@@ -143,7 +143,7 @@ export default function SignInScreen() {
       </View>
       <GoogleSignInButton onPress={() => void handleGoogle()} loading={loading} />
       <StitchText variant="bodySm" color={stitchColors.lightOnSurfaceVariant} align="center">
-        Educational platform. CreditCompass is not a credit bureau.
+        Educational platform. Kredin is not a credit bureau.
       </StitchText>
     </AuthLayout>
   );

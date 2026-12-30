@@ -111,7 +111,7 @@ export default function SignUpPage() {
 
   return (
     <AuthShell
-      title="Create your CreditCompass account"
+      title="Create your Kredin account"
       subtitle="Start building healthier credit habits with clear, educational guidance."
       footer={
         <>
@@ -233,7 +233,7 @@ export default function SignUpPage() {
             className="mt-0.5 w-4 h-4 rounded-sm border-border text-primary focus:ring-secondary"
           />
           <span className="font-body text-body-sm text-on-surface-variant">
-            I understand CreditCompass provides educational credit guidance only.
+            I understand Kredin provides educational credit guidance only.
           </span>
         </label>
 

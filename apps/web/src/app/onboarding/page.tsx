@@ -133,7 +133,7 @@ export default function OnboardingPage() {
               <div className="flex flex-col gap-xs">
                 <h1 className="font-headline text-headline-lg text-primary">Let&apos;s personalise your workspace</h1>
                 <p className="font-body text-body-lg text-on-surface-variant">
-                  Takes less than 60 seconds. CreditCompass is an educational platform — we never pull official
+                  Takes less than 60 seconds. Kredin is an educational platform — we never pull official
                   bureau reports or trigger hard credit enquiries.
                 </p>
               </div>
@@ -281,7 +281,7 @@ export default function OnboardingPage() {
       </main>
 
       <footer className="max-w-2xl w-full mx-auto text-center py-sm font-body text-body-sm text-on-surface-variant">
-        CreditCompass · India (INR · Asia/Kolkata)
+        Kredin · India (INR · Asia/Kolkata)
       </footer>
     </div>
   );

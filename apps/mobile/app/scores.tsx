@@ -299,7 +299,7 @@ export default function ScoresScreen() {
               <StitchText variant="headlineSm">Add a score</StitchText>
               <StitchText variant="bodySm" color={stitchColors.lightOnSurfaceVariant}>
                 Log a score you checked with a lender or score provider. Entry is labelled self-reported
-                and is not verified by CreditCompass.
+                and is not verified by Kredin.
               </StitchText>
               <TextField
                 label={`Score (${SCORE_RANGE.min}–${SCORE_RANGE.max})`}
@@ -460,7 +460,7 @@ export default function ScoresScreen() {
             ))}
 
             <StitchText variant="bodySm" color={stitchColors.lightOnSurfaceVariant}>
-              Scores you log are self-reported unless clearly labelled as a tracked entry. CreditCompass
+              Scores you log are self-reported unless clearly labelled as a tracked entry. Kredin
               is an educational tool and does not access credit reports.
             </StitchText>
           </>

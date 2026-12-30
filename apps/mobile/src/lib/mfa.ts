@@ -69,7 +69,7 @@ export async function getMfaStatus(supabase: SupabaseClient): Promise<MfaStatus>
  */
 export async function enrollTotp(
   supabase: SupabaseClient,
-  friendlyName = 'CreditCompass Authenticator',
+  friendlyName = 'Kredin Authenticator',
 ): Promise<TotpEnrollment> {
   const list = await supabase.auth.mfa.listFactors();
   if (list.error) throw list.error;

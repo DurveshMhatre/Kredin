@@ -867,7 +867,7 @@ export function DashboardOverview({ email }: { email: string | null }) {
           </div>
 
           <p className="font-body text-body-sm text-on-surface-variant">
-            All scores, bands and estimates shown here are self-reported, app estimates or illustrative samples. CreditCompass is an educational
+            All scores, bands and estimates shown here are self-reported, app estimates or illustrative samples. Kredin is an educational
             tool, not a credit bureau, and does not guarantee score changes.
           </p>
         </>

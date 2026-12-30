@@ -278,9 +278,9 @@ export function SecurityPrivacyPanel({ email }: { email?: string | null }) {
           <div className="flex items-start gap-sm px-lg py-md border-t border-border/70 bg-surface-container-low/50">
             <Icon name="info" className="text-[18px] text-secondary-text mt-0.5 shrink-0" />
             <p className="font-body text-body-sm text-on-surface-variant">
-              CreditCompass uses authenticator-app codes only. We never send one-time codes by SMS, and this
+              Kredin uses authenticator-app codes only. We never send one-time codes by SMS, and this
               browser does not store a passkey or fingerprint. Fingerprint app lock is available on the
-              CreditCompass Android app.
+              Kredin Android app.
             </p>
           </div>
         </section>

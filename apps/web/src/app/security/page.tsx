@@ -4,7 +4,7 @@ import { SecurityPrivacyPanel } from '@/components/SecurityPrivacyPanel';
 import { getSupabaseServerClient } from '@/lib/supabase/server';
 
 export const metadata = {
-  title: 'Security & Privacy · CreditCompass',
+  title: 'Security & Privacy · Kredin',
 };
 
 export default async function SecurityPage() {
@@ -23,7 +23,7 @@ export default async function SecurityPage() {
   return (
     <AppShell
       title="Security & Privacy"
-      subtitle="Protection, authentication and active sessions for your CreditCompass account."
+      subtitle="Protection, authentication and active sessions for your Kredin account."
     >
       <SecurityPrivacyPanel email={email} />
     </AppShell>

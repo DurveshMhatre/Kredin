@@ -36,7 +36,7 @@ export default function ForgotPasswordScreen() {
     setLoading(true);
     try {
       await supabase.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: 'creditcompass://reset-password',
+        redirectTo: 'kredin://reset-password',
       });
       setMessage('If an account exists for that email, a reset link has been sent.');
     } catch {

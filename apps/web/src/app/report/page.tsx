@@ -46,7 +46,7 @@ function categoryLabel(value: ReportIssueCategory): string {
 }
 
 /**
- * Report Issue Tracker — a private, internal notes workspace. CreditCompass
+ * Report Issue Tracker — a private, internal notes workspace. Kredin
  * does not fetch credit reports and does not submit disputes anywhere.
  */
 export default function ReportPage() {
@@ -337,7 +337,7 @@ export default function ReportPage() {
           <div className="glass rounded-2xl p-md flex items-start gap-sm">
             <Icon name="info" className="text-[20px] text-secondary-text mt-0.5 shrink-0" />
             <p className="font-body text-body-sm text-on-surface-variant">
-              CreditCompass does not fetch credit reports, does not pull official bureau reports and does not
+              Kredin does not fetch credit reports, does not pull official bureau reports and does not
               submit disputes. If you find a real error, contact the lender or the relevant official credit
               bureau directly through their published process.
             </p>

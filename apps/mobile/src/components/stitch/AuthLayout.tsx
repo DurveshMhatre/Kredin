@@ -61,7 +61,7 @@ export function AuthLayout({ title, subtitle, children, footer, showBack = true,
                 <View style={styles.brandRow}>
                   <BrandMark size={30} />
                   <StitchText variant="titleMd" color={stitchColors.lightPrimary}>
-                    CreditCompass
+                    Kredin
                   </StitchText>
                 </View>
               ) : (

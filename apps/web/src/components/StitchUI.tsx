@@ -58,7 +58,7 @@ export function BrandLockup({
         <BrandMark size={size - 8} />
       </span>
       <span className="flex flex-col leading-tight">
-        <span className={`${wordmarkClass} ${light ? 'text-white' : ''}`}>CreditCompass</span>
+        <span className={`${wordmarkClass} ${light ? 'text-white' : ''}`}>Kredin</span>
         {tagline ? (
           <span className={`font-body text-[11px] tracking-wide ${light ? 'text-white/75' : 'text-on-surface-variant'}`}>
             Credit Intelligence
@@ -214,7 +214,7 @@ export function ApkDownloadCard({
           <Icon name="android" className="text-[26px]" />
         </span>
         <div className="flex flex-col gap-xs min-w-0">
-          <h3 className="font-headline text-headline-sm text-on-surface">Get CreditCompass for Android</h3>
+          <h3 className="font-headline text-headline-sm text-on-surface">Get Kredin for Android</h3>
           <p className="font-body text-body-sm text-on-surface-variant max-w-xl">
             Download the Android APK directly from this page. Includes offline-friendly navigation, fingerprint app lock,
             and authenticator-app two-factor authentication.

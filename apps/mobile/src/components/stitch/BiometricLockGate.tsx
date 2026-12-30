@@ -51,7 +51,7 @@ export function BiometricLockGate({ children }: { children: ReactNode }) {
     setLockBusy(true);
     setLockError(null);
     try {
-      const result = await authenticateWithFingerprint('Unlock CreditCompass');
+      const result = await authenticateWithFingerprint('Unlock Kredin');
       if (result.ok) {
         lastUnlockAtRef.current = Date.now();
         setUnlocked(true);
@@ -222,7 +222,7 @@ export function BiometricLockGate({ children }: { children: ReactNode }) {
         <View style={styles.bootBrand}>
           <BrandMark size={30} />
           <StitchText variant="headlineMd" color={colors.lightPrimary}>
-            CreditCompass
+            Kredin
           </StitchText>
         </View>
       </SafeAreaView>
@@ -240,7 +240,7 @@ export function BiometricLockGate({ children }: { children: ReactNode }) {
           </View>
           <View style={styles.lockCopy}>
             <StitchText variant="headlineLg" align="center">
-              Unlock CreditCompass
+              Unlock Kredin
             </StitchText>
             <StitchText variant="bodyMd" color={colors.lightOnSurfaceVariant} align="center">
               Use your fingerprint to continue to your private credit workspace.

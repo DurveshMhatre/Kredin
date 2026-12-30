@@ -143,7 +143,7 @@ export default function ReportIssuesScreen() {
     <Screen padded={false} refreshing={loading} onRefresh={() => void load()}>
       <Header title="Report Issue Tracker" subtitle={`${issues.length} recorded`} />
       <View style={styles.body}>
-        <InlineAlert tone="info" message="This private tracker keeps your notes only. CreditCompass does not access credit reports or submit disputes. Contact the relevant lender or credit reporting agency directly." />
+        <InlineAlert tone="info" message="This private tracker keeps your notes only. Kredin does not access credit reports or submit disputes. Contact the relevant lender or credit reporting agency directly." />
         {error ? <InlineAlert message={error} tone="danger" /> : null}
         <Card style={styles.formCard}>
           <StitchText variant="headlineSm">Log a discrepancy</StitchText>
@@ -157,7 +157,7 @@ export default function ReportIssuesScreen() {
           <Card style={styles.empty}>
             <StitchText variant="headlineSm" align="center">No tracked issues yet</StitchText>
             <StitchText variant="bodyMd" color={stitchColors.lightOnSurfaceVariant} align="center">
-              Add a discrepancy above if you want to track it in CreditCompass.
+              Add a discrepancy above if you want to track it in Kredin.
             </StitchText>
           </Card>
         ) : issues.map((issue) => (

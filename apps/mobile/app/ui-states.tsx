@@ -34,7 +34,7 @@ export default function UiStatesScreen() {
         <ErrorState kind="notification_permission" />
 
         <SectionHeader title="35 · Success states" />
-        <SuccessState title="Saved successfully" message="Your CreditCompass profile has been updated and your progress tracker is up to date." />
+        <SuccessState title="Saved successfully" message="Your Kredin profile has been updated and your progress tracker is up to date." />
         <SuccessState title="Account added" message="The account was added to your educational credit tracker." />
         <SuccessState title="Payment reminder scheduled" message="The reminder is stored for the next due date." />
         <SuccessState title="Recommendation marked as completed" message="Your action tracker is up to date." />

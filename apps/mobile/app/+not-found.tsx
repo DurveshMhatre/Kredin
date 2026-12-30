@@ -16,7 +16,7 @@ export default function NotFoundScreen() {
           title="We couldn’t find that screen"
           message="The link may have changed, or the screen may no longer be available."
         />
-        <Button label="Return to CreditCompass" onPress={() => router.replace('/')} />
+        <Button label="Return to Kredin" onPress={() => router.replace('/')} />
       </View>
     </Screen>
   );

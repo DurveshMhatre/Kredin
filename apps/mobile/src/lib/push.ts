@@ -20,7 +20,7 @@ type NotificationsModule = typeof import('expo-notifications');
  */
 
 const STORAGE_KEY = 'cc_push_registration_v1';
-const ANDROID_CHANNEL_ID = 'creditcompass-reminders';
+const ANDROID_CHANNEL_ID = 'kredin-reminders';
 const PRIMARY = '#142B4A';
 
 export interface StoredPushRegistration {
@@ -138,8 +138,8 @@ export async function getPushPermissionStatus(): Promise<'granted' | 'denied' | 
 async function ensureAndroidChannel(Notifications: NotificationsModule): Promise<void> {
   if (Platform.OS !== 'android') return;
   await Notifications.setNotificationChannelAsync(ANDROID_CHANNEL_ID, {
-    name: 'CreditCompass reminders',
-    description: 'Reminder due and upcoming alerts from CreditCompass.',
+    name: 'Kredin reminders',
+    description: 'Reminder due and upcoming alerts from Kredin.',
     importance: Notifications.AndroidImportance.DEFAULT,
     lightColor: PRIMARY,
     vibrationPattern: [0, 250, 250, 250],

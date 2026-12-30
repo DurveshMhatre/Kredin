@@ -99,11 +99,11 @@ export default function SignInPage() {
 
   return (
     <AuthShell
-      title="Sign in to CreditCompass"
+      title="Sign in to Kredin"
       subtitle="Welcome back. Review your credit health habits and action plan."
       footer={
         <>
-          New to CreditCompass?{' '}
+          New to Kredin?{' '}
           <Link
             href={nextPath ? `/sign-up?next=${encodeURIComponent(nextPath)}` : '/sign-up'}
             className="font-label text-label-lg text-secondary-text hover:underline"

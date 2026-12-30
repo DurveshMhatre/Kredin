@@ -15,7 +15,7 @@ export default function NotFound() {
         className="mt-sm inline-flex min-h-[44px] items-center gap-xs rounded bg-primary px-md py-sm font-label text-label-lg text-on-primary transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
       >
         <Icon name="arrow_back" className="text-[18px]" />
-        Return to CreditCompass
+        Return to Kredin
       </Link>
     </main>
   );

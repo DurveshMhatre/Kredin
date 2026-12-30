@@ -52,7 +52,7 @@ export default function ResetPasswordPage() {
   return (
     <AuthShell
       title="Reset password"
-      subtitle="Choose a new password for your CreditCompass account."
+      subtitle="Choose a new password for your Kredin account."
       footer={
         <Link href="/sign-in" className="font-label text-label-lg text-secondary-text hover:underline">
           Go to sign in

@@ -180,7 +180,7 @@ export function AppShell({
             <Link
               href="/dashboard"
               className="inline-flex items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-              aria-label="CreditCompass dashboard"
+              aria-label="Kredin dashboard"
             >
               <BrandLockup size={36} tagline />
             </Link>
@@ -206,7 +206,7 @@ export function AppShell({
                   href="/dashboard"
                   onClick={() => setDrawerOpen(false)}
                   className="inline-flex items-center rounded-full"
-                  aria-label="CreditCompass dashboard"
+                  aria-label="Kredin dashboard"
                 >
                   <BrandLockup size={34} tagline />
                 </Link>

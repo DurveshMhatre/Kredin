@@ -36,7 +36,7 @@ export default function GlobalErrorBoundary({ error, reset }: { error: Error & {
             }}
           >
             <h1 style={{ fontSize: '1.5rem', marginBottom: '8px', fontFamily: 'Plus Jakarta Sans, Inter, sans-serif' }}>
-              CreditCompass is temporarily unavailable
+              Kredin is temporarily unavailable
             </h1>
             <p style={{ color: '#B6C8DF', marginBottom: '24px' }}>Your information is safe. Please try again.</p>
             <button

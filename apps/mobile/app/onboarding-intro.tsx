@@ -73,7 +73,7 @@ export default function OnboardingIntroScreen() {
       <View style={styles.footer}>
         <Button label="Continue" iconRight="arrow_forward" size="lg" onPress={() => router.push('/onboarding-goals')} />
         <StitchText variant="bodySm" color={stitchColors.lightOnSurfaceVariant} align="center">
-          CreditCompass is an educational guide, not a credit bureau.
+          Kredin is an educational guide, not a credit bureau.
         </StitchText>
       </View>
     </Screen>

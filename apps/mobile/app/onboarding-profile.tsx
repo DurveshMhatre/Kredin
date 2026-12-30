@@ -113,7 +113,7 @@ export default function OnboardingProfileScreen() {
         </QuestionCard>
 
         <StitchText variant="bodySm" color={stitchColors.lightOnSurfaceVariant}>
-          Your first two answers stay on this screen only and are not sent to our servers. CreditCompass never pulls an official score here.
+          Your first two answers stay on this screen only and are not sent to our servers. Kredin never pulls an official score here.
         </StitchText>
       </View>
     </Screen>

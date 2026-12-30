@@ -116,7 +116,7 @@ export default function SelfAssessmentPage() {
         <div className="bg-primary-container border border-border rounded-md p-md flex items-start gap-sm text-body-sm text-on-primary-container">
           <span className="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">shield</span>
           <p>
-            Privacy guarantee: CreditCompass never asks for credit card numbers, CVVs, net-banking credentials,
+            Privacy guarantee: Kredin never asks for credit card numbers, CVVs, net-banking credentials,
             or bureau passwords. Results are educational guidance — not an official 300–900 score.
           </p>
         </div>

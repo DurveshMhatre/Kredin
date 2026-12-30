@@ -182,12 +182,12 @@ export default function SettingsScreen() {
             label="Delete account"
             variant="danger"
             onPress={openDeleteModal}
-            accessibilityLabel="Delete your CreditCompass account"
+            accessibilityLabel="Delete your Kredin account"
           />
         </View>
 
         <StitchText variant="bodySm" color={stitchColors.lightOnSurfaceVariant} align="center">
-          CreditCompass is educational and is not a credit bureau. Account deletion permanently
+          Kredin is educational and is not a credit bureau. Account deletion permanently
           removes your app data and sign-in identity.
         </StitchText>
       </View>
@@ -217,7 +217,7 @@ export default function SettingsScreen() {
                 Delete your account?
               </StitchText>
               <StitchText variant="bodySm" color={colors.lightOnSurfaceVariant}>
-                This permanently deletes your CreditCompass profile, scores, accounts, reminders,
+                This permanently deletes your Kredin profile, scores, accounts, reminders,
                 action plans, AI conversations, and your Supabase Auth sign-in identity. This
                 cannot be undone.
               </StitchText>

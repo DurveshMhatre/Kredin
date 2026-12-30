@@ -642,7 +642,7 @@ export default function CreditHealthScreen() {
               color={stitchColors.lightOnSurfaceVariant}
               style={styles.disclaimer}
             >
-              CreditCompass is an educational tool and does not access credit reports. Scores and bands shown here
+              Kredin is an educational tool and does not access credit reports. Scores and bands shown here
               are illustrative or self-reported unless explicitly labelled as a tracked entry.
             </StitchText>
           </>
@@ -688,7 +688,7 @@ export default function CreditHealthScreen() {
               <StitchText variant="bodySm" color={stitchColors.lightOnSurfaceVariant}>
                 {latestEntry
                   ? 'Update your latest score entry. Scores are self-reported unless clearly labelled as a tracked entry and are not an official credit score.'
-                  : 'Log a self-reported score you checked elsewhere. CreditCompass does not access credit reports.'}
+                  : 'Log a self-reported score you checked elsewhere. Kredin does not access credit reports.'}
               </StitchText>
               <TextField
                 label={`Score (${SCORE_RANGE.min}–${SCORE_RANGE.max})`}

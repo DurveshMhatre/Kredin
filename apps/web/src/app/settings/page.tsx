@@ -73,7 +73,7 @@ export default async function SettingsPage() {
 
           <PageSection
             title="Appearance"
-            subtitle="Choose how CreditCompass looks on this device. System follows your OS light or dark setting."
+            subtitle="Choose how Kredin looks on this device. System follows your OS light or dark setting."
             icon="palette"
           >
             <ThemeToggle />
@@ -108,7 +108,7 @@ export default async function SettingsPage() {
               <div className="flex items-start gap-sm rounded-xl border border-border glass-soft p-md">
                 <Icon name="info" className="mt-0.5 text-[20px] text-secondary-text shrink-0" />
                 <p className="font-body text-body-sm text-on-surface-variant">
-                  CreditCompass does not connect to a credit bureau. Scores and reports you see are
+                  Kredin does not connect to a credit bureau. Scores and reports you see are
                   self-reported or clearly labelled illustrative samples. On Android, the mobile app also
                   supports fingerprint app lock.
                 </p>

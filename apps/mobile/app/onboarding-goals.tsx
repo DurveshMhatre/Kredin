@@ -115,7 +115,7 @@ export default function OnboardingGoalsScreen() {
             What are your main goals?
           </StitchText>
           <StitchText variant="bodyMd" color={stitchColors.lightOnSurfaceVariant}>
-            Select all that apply so we can personalise your CreditCompass feed.
+            Select all that apply so we can personalise your Kredin feed.
           </StitchText>
         </View>
 

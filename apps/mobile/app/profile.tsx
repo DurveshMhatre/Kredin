@@ -85,7 +85,7 @@ export default function ProfileScreen() {
     }
   }
 
-  const name = profile?.displayName ?? getUserDisplayName(user, 'CreditCompass Member');
+  const name = profile?.displayName ?? getUserDisplayName(user, 'Kredin Member');
 
   return (
     <Screen bottomTab="profile" padded={false} refreshing={loading} onRefresh={() => void load()}>

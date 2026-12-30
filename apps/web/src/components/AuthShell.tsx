@@ -28,7 +28,7 @@ export function AuthShell({
       <aside className="ocean-hero relative hidden lg:flex flex-col justify-between p-lg xl:p-xl 2xl:p-2xl overflow-hidden">
         <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky/30 blur-3xl" aria-hidden="true" />
         <div className="absolute -bottom-28 -left-16 w-80 h-80 rounded-full bg-primary/50 blur-3xl" aria-hidden="true" />
-        <Link href="/" className="relative inline-flex items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" aria-label="CreditCompass home">
+        <Link href="/" className="relative inline-flex items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" aria-label="Kredin home">
           <BrandLockup size={36} light wordmarkClass="font-headline text-headline-sm" tagline />
         </Link>
 
@@ -68,7 +68,7 @@ export function AuthShell({
           <Link
             href="/"
             className="lg:hidden inline-flex items-center gap-sm rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-            aria-label="CreditCompass home"
+            aria-label="Kredin home"
           >
             <BrandLockup size={32} tagline />
           </Link>

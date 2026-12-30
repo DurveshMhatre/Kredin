@@ -47,10 +47,10 @@ function configureGoogleSignin(mod: GoogleSigninModule, webClientId: string): vo
  * Native Google Sign-In via `@react-native-google-signin/google-signin`
  * (Google Play services account picker) followed by Supabase ID-token sign-in.
  *
- * No browser redirect / `creditcompass://auth/callback` round-trip and no
+ * No browser redirect / `kredin://auth/callback` round-trip and no
  * Google client secret are involved. Requires an installed development or
  * preview build (not Expo Go) with the public Web client ID configured and a
- * Google Cloud Android OAuth client matching `com.creditcompass.app` plus the
+ * Google Cloud Android OAuth client matching `com.kredin.app` plus the
  * app's signing SHA-1.
  */
 export async function signInWithGoogleOAuth(): Promise<GoogleOAuthResult> {
@@ -117,7 +117,7 @@ export async function signInWithGoogleOAuth(): Promise<GoogleOAuthResult> {
       return {
         ok: false,
         message:
-          'Google sign-in did not return an ID token. Check that the Google Cloud Android OAuth client matches package com.creditcompass.app and this build SHA-1, and that EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID is the Web client ID.',
+          'Google sign-in did not return an ID token. Check that the Google Cloud Android OAuth client matches package com.kredin.app and this build SHA-1, and that EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID is the Web client ID.',
       };
     }
 
@@ -151,7 +151,7 @@ export async function signInWithGoogleOAuth(): Promise<GoogleOAuthResult> {
           return {
             ok: false,
             message:
-              'Google Play services rejected this Android app (error 10 / DEVELOPER_ERROR). Register an Android OAuth client in Google Cloud with package name com.creditcompass.app and this APK signing SHA-1 (run apksigner --print-certs on the installed APK), use the Web application client ID from the same project, and retry.',
+              'Google Play services rejected this Android app (error 10 / DEVELOPER_ERROR). Register an Android OAuth client in Google Cloud with package name com.kredin.app and this APK signing SHA-1 (run apksigner --print-certs on the installed APK), use the Web application client ID from the same project, and retry.',
           };
         default:
           return {

@@ -139,7 +139,7 @@ export default function AiCoachScreen() {
                 <Pill label="Educational guidance" tone="accent" />
                 <StitchText variant="headlineSm" color={stitchColors.lightOnPrimary}>A clearer next step for your credit habits.</StitchText>
                 <StitchText variant="bodyMd" color={stitchColors.primary90}>
-                  Ask general questions or, with consent, personalised questions based on your tracked context. CreditCompass does not access credit reports or provide guaranteed financial advice.
+                  Ask general questions or, with consent, personalised questions based on your tracked context. Kredin does not access credit reports or provide guaranteed financial advice.
                 </StitchText>
               </View>
               <Button

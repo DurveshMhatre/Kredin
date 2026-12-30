@@ -31,13 +31,13 @@ export default async function ProfilePage() {
         </PageSection>
 
         <div className="flex flex-col gap-lg">
-          <PageSection title="Account" subtitle="Your CreditCompass profile summary.">
+          <PageSection title="Account" subtitle="Your Kredin profile summary.">
             <div className="flex items-center gap-sm">
               <div className="w-11 h-11 rounded-full bg-primary-container text-primary flex items-center justify-center font-label text-label-lg">
                 {(fullName ?? email ?? 'CC').slice(0, 2).toUpperCase()}
               </div>
               <div className="min-w-0">
-                <p className="font-label text-label-lg text-on-surface truncate">{fullName ?? 'CreditCompass member'}</p>
+                <p className="font-label text-label-lg text-on-surface truncate">{fullName ?? 'Kredin member'}</p>
                 <p className="font-body text-body-sm text-on-surface-variant truncate">{email ?? 'Email unavailable'}</p>
               </div>
             </div>
@@ -50,7 +50,7 @@ export default async function ProfilePage() {
 
           <div className="bg-primary-container border border-primary/10 rounded-lg p-md">
             <p className="font-body text-body-sm text-on-primary-container">
-              CreditCompass is educational and is not a credit bureau. Scores you log are self-reported or clearly labelled illustrative samples.
+              Kredin is educational and is not a credit bureau. Scores you log are self-reported or clearly labelled illustrative samples.
             </p>
           </div>
         </div>

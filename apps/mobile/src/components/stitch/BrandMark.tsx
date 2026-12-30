@@ -6,8 +6,8 @@ export interface BrandMarkProps {
   accessibilityLabel?: string;
 }
 
-/** CreditCompass compass emblem used before the product wordmark. */
-export function BrandMark({ size = 32, style, accessibilityLabel = 'CreditCompass logo' }: BrandMarkProps) {
+/** Kredin compass emblem used before the product wordmark. */
+export function BrandMark({ size = 32, style, accessibilityLabel = 'Kredin logo' }: BrandMarkProps) {
   return (
     <Image
       source={require('../../../assets/brand-mark.png')}

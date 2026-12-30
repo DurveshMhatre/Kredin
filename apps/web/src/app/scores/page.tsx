@@ -428,14 +428,14 @@ export default function ScoresPage() {
             )}
             <p className="font-body text-body-sm text-on-surface-variant">
               Illustrative, app-estimated or self-reported history.
-              CreditCompass does not guarantee score movements.
+              Kredin does not guarantee score movements.
             </p>
           </section>
 
           {/* Add score entry */}
           <PageSection
             title="Add score entry"
-            subtitle="Log a score you checked elsewhere with its source label and date. CreditCompass stores the entry as you record it."
+            subtitle="Log a score you checked elsewhere with its source label and date. Kredin stores the entry as you record it."
             className="scroll-mt-24"
           >
             <form

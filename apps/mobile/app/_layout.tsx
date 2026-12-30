@@ -163,14 +163,14 @@ function AppNavigator({ ready }: { ready: boolean }) {
   const { resolved, colors } = useStitchTheme();
   if (!ready) {
     return (
-      <View style={[styles.boot, { backgroundColor: colors.lightBackground }]} accessibilityLabel="Loading CreditCompass">
+      <View style={[styles.boot, { backgroundColor: colors.lightBackground }]} accessibilityLabel="Loading Kredin">
         <View style={[styles.bootMark, { backgroundColor: colors.lightPrimary }]}>
           <ActivityIndicator color={colors.lightOnPrimary} />
         </View>
         <View style={styles.bootBrand}>
           <BrandMark size={30} />
           <StitchText variant="headlineMd" color={colors.lightPrimary}>
-            CreditCompass
+            Kredin
           </StitchText>
         </View>
       </View>
@@ -226,7 +226,7 @@ function SessionHeartbeatCoordinator() {
         await client.heartbeatSession({
           deviceKey,
           platform: Platform.OS === 'ios' ? 'ios' : 'android',
-          deviceLabel: Platform.OS === 'ios' ? 'CreditCompass iOS App' : 'CreditCompass Android App',
+          deviceLabel: Platform.OS === 'ios' ? 'Kredin iOS App' : 'Kredin Android App',
         });
       } catch {
         // Non-blocking: Security & Privacy retries when opened.
@@ -263,7 +263,7 @@ export function ErrorBoundary({ error, retry }: { error: Error; retry: () => voi
     <View style={styles.errorRoot}>
       <ErrorState
         kind="generic"
-        title="CreditCompass is temporarily unavailable"
+        title="Kredin is temporarily unavailable"
         message="Your information is safe. Please try again."
         actionLabel="Try again"
         onAction={retry}

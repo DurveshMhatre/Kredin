@@ -118,7 +118,7 @@ export async function setFingerprintChoice(enabled: boolean): Promise<void> {
  * so the app lock remains fingerprint-only.
  */
 export async function authenticateWithFingerprint(
-  promptMessage = 'Unlock CreditCompass',
+  promptMessage = 'Unlock Kredin',
 ): Promise<{ ok: boolean; cancelled: boolean; message?: string }> {
   const capabilities = await getFingerprintCapabilities();
   if (!capabilities.available) {

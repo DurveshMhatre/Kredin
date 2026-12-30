@@ -16,7 +16,7 @@ export default function WelcomeScreen() {
         <View style={styles.brandRow}>
           <BrandMark size={36} />
           <StitchText variant="titleMd" color={stitchColors.lightPrimary}>
-            CreditCompass
+            Kredin
           </StitchText>
         </View>
 

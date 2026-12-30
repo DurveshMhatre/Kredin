@@ -452,7 +452,7 @@ export default function ScoreSimulatorScreen() {
 
             <InlineAlert
               tone="info"
-              message={`*Illustrative points only, constrained by diminishing headroom on the ${SCORE_RANGE.min}–${SCORE_RANGE.max} scale. CreditCompass does not access official credit scores or guarantee any score change.`}
+              message={`*Illustrative points only, constrained by diminishing headroom on the ${SCORE_RANGE.min}–${SCORE_RANGE.max} scale. Kredin does not access official credit scores or guarantee any score change.`}
             />
 
             <Button

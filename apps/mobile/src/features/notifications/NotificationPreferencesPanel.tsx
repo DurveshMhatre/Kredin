@@ -103,7 +103,7 @@ export function NotificationPreferencesPanel() {
       } else if (result.status === 'denied') {
         setPermission('denied');
         setPushEnabled(false);
-        setError('Notifications are blocked for CreditCompass. Enable them in Android settings, then try again.');
+        setError('Notifications are blocked for Kredin. Enable them in Android settings, then try again.');
       } else {
         setPushEnabled(false);
         setError('Remote push is unavailable in this build or device context. In-app alerts remain available.');

@@ -36,7 +36,7 @@ export function getWebApiErrorMessage(err: unknown, fallback: string): string {
   if (err instanceof ApiClientError) {
     if (err.status === 401) return 'Your session has expired. Please sign in again.';
     if (err.code === 'NETWORK_ERROR') {
-      return 'Unable to reach CreditCompass. Check your connection and try again.';
+      return 'Unable to reach Kredin. Check your connection and try again.';
     }
     if (err.code === 'TIMEOUT') return 'The request timed out. Please try again.';
     if (err.code === 'INVALID_RESPONSE') {

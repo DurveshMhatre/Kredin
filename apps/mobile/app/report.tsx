@@ -94,7 +94,7 @@ export default function ReportScreen() {
         <Card style={styles.card}>
           <StitchText variant="headlineSm">Next step</StitchText>
           <StitchText variant="bodyMd" color={stitchColors.lightOnSurfaceVariant}>
-            If you identify a real discrepancy, contact the relevant lender or credit reporting agency directly and follow their dispute process. CreditCompass cannot verify or submit a dispute.
+            If you identify a real discrepancy, contact the relevant lender or credit reporting agency directly and follow their dispute process. Kredin cannot verify or submit a dispute.
           </StitchText>
         </Card>
       </View>

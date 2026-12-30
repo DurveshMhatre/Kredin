@@ -47,11 +47,11 @@ export function BiometricEnrollDialog({
             Enable fingerprint lock?
           </StitchText>
           <StitchText variant="bodyMd" color={colors.lightOnSurfaceVariant} align="center">
-            Use your fingerprint to unlock CreditCompass on this device. You can change this anytime in
+            Use your fingerprint to unlock Kredin on this device. You can change this anytime in
             Settings → Security &amp; Privacy.
           </StitchText>
           <StitchText variant="bodySm" color={colors.lightOnSurfaceVariant} align="center">
-            Fingerprint only. Your fingerprint stays on this device and is never shared with CreditCompass.
+            Fingerprint only. Your fingerprint stays on this device and is never shared with Kredin.
           </StitchText>
 
           {error ? (

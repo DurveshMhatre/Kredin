@@ -110,7 +110,7 @@ export default function SecurityScreen() {
       const deviceKey = await getOrCreateMobileDeviceKey();
       setThisDeviceKey(deviceKey);
       const platform = Platform.OS === 'ios' ? 'ios' : 'android';
-      const label = Platform.OS === 'ios' ? 'CreditCompass iOS App' : 'CreditCompass Android App';
+      const label = Platform.OS === 'ios' ? 'Kredin iOS App' : 'Kredin Android App';
       const list = await client.heartbeatSession({ deviceKey, platform, deviceLabel: label });
       setActiveSessions(list);
     } catch (err) {
@@ -236,7 +236,7 @@ export default function SecurityScreen() {
       setFingerprint((prev) => ({ ...prev, enabled: nextEnabled }));
       setMessage(
         nextEnabled
-          ? 'Fingerprint lock is on. You will use your fingerprint to unlock CreditCompass on this device.'
+          ? 'Fingerprint lock is on. You will use your fingerprint to unlock Kredin on this device.'
           : 'Fingerprint lock is off for this device.',
       );
     } catch {
@@ -380,7 +380,7 @@ export default function SecurityScreen() {
 
               <StitchText variant="bodySm" color={colors.lightOnSurfaceVariant}>
                 {fingerprint.enabled
-                  ? 'CreditCompass asks for your fingerprint when the app launches or returns from the background.'
+                  ? 'Kredin asks for your fingerprint when the app launches or returns from the background.'
                   : fingerprint.available
                     ? 'Lock the app behind your fingerprint each time you open or resume it.'
                     : fingerprint.hasHardware && fingerprint.fingerprintSupported
@@ -419,7 +419,7 @@ export default function SecurityScreen() {
                 <>
                   <StitchText variant="titleMd">{email ?? 'Signed-in account'}</StitchText>
                   <StitchText variant="bodySm" color={colors.lightOnSurfaceVariant}>
-                    Signed in {signedInLabel} · CreditCompass Android App.
+                    Signed in {signedInLabel} · Kredin Android App.
                   </StitchText>
                 </>
               ) : (
@@ -456,7 +456,7 @@ export default function SecurityScreen() {
             </Card>
 
             <StitchText variant="bodySm" color={colors.lightOnSurfaceVariant} align="center">
-              CreditCompass uses authenticator-app codes only. We never send one-time codes by SMS.
+              Kredin uses authenticator-app codes only. We never send one-time codes by SMS.
             </StitchText>
           </>
         )}

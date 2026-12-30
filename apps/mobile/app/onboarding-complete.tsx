@@ -87,7 +87,7 @@ export default function OnboardingCompleteScreen() {
         <View style={styles.footer}>
           {error ? <InlineAlert message={error} tone="danger" /> : null}
           <Button
-            label={saving ? 'Finishing…' : 'Start using CreditCompass'}
+            label={saving ? 'Finishing…' : 'Start using Kredin'}
             iconRight="arrow_forward"
             size="lg"
             loading={saving}
@@ -114,7 +114,7 @@ export default function OnboardingCompleteScreen() {
                 You’re all set, {firstName}!
               </StitchText>
               <StitchText variant="bodyMd" color={stitchColors.lightOnSurfaceVariant} align="center">
-                Your CreditCompass workspace is ready with illustrative sample data to help you explore your goals.
+                Your Kredin workspace is ready with illustrative sample data to help you explore your goals.
               </StitchText>
             </View>
           </View>
@@ -148,7 +148,7 @@ export default function OnboardingCompleteScreen() {
             <View style={styles.noteRow}>
               <Icon name="info" size={20} color={stitchColors.lightOnPrimary} />
               <StitchText variant="bodySm" color={stitchColors.lightOnPrimary} style={{ flex: 1 }}>
-                Scores in CreditCompass are self-entered or clearly labelled illustrative samples. We never fabricate an official credit score.
+                Scores in Kredin are self-entered or clearly labelled illustrative samples. We never fabricate an official credit score.
               </StitchText>
             </View>
           </Card>

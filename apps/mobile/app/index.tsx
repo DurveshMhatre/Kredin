@@ -72,9 +72,9 @@ export default function SplashScreen() {
       <View style={styles.center}>
         <View style={styles.glow} />
         <View style={styles.brandRow}>
-          <BrandMark size={64} accessibilityLabel="CreditCompass logo" />
+          <BrandMark size={64} accessibilityLabel="Kredin logo" />
           <StitchText variant="displayLgMobile" color={stitchColors.lightPrimary} align="center">
-            CreditCompass
+            Kredin
           </StitchText>
         </View>
         <View style={styles.titleWrap}>
